@@ -11,7 +11,7 @@ The N. japonicum genome (chr3) will be assembled using:
 * Illumina RNA-Seq from two conditions: 20°C (control) vs. 42°C (heat stress) for differential gene expression analysis (from 3 different samples)
 * Meryl k-mer table for additional accuracy assessments (extra analysis)
 
-## Pipeline
+## Pipeline - to be modified
 ```mermaid
 %%{init:{'flowchart': {'htmlLabels': true, 'nodeSpacing': 200, 'rankSpacing': 150, 'diagramMarginX': 100, 'diagramMarginY': 100, 'maxTextSize': 500}, 'fontSize': 12}}%%
 flowchart TD
@@ -40,13 +40,11 @@ flowchart TD
     subgraph ASM["Assembly (~20–40h)"]
         direction TB
         F2B["Chromosome 3 assembly (assembly.fasta)"]
-        F6T["RNA assembly (RNA_assembly.fasta)"]
     end
 
     %% ─── STEP 3: POLISHING ───
     subgraph POL["Illumina Polishing (~6–8h)"]
         direction TB
-        F3A["DNA read allignments (illumina_vs_assembly.sorted.bam\ + illumina_vs_assembly.sorted.bam.bai)"]
         F3B["Polished DNA assembly (assembly_polished.fasta ← final + pilon.vcf ← corrected variants)"]
     end
 
@@ -65,7 +63,7 @@ flowchart TD
         F5B["chr3 RNA-seq read alignments (rnaseq_vs_genome.sorted.bam + rnaseq_vs_genome.sorted.bam.bai)"]
         F5C["Predicted genes and proteins (braker.gff3: structural annotation+ augustus.hints.gtf+ braker.codingseq.fasta + braker.aa: predicted proteins)"]
         F5D["Functional annotation (GO_terms.tsv)"] 
-        F5E["Aminoacidic sequence (braker.aa)"]
+        F5E["Coding sequence (braker.codingseq.fasta)"]
         F5F["Structural annotation (braker.gff3)"]
     end
 
@@ -90,22 +88,20 @@ F1B -.->|"Post-Trimming Quality Control (by FastQC)"| F1C
 F1E -.->|"Post-Trimming Quality Control (by FastQC)"| F1F
 
 ONT -.->|"De novo DNA assembly ONT long reads (by Flye)"| F2B
-F2B & F1C -.->|"Chr3 mapping (by BWA backtrack/MEM + SAMtools)"| F3A
-F2B & F3A -.->|"Chr3 assembly with SNP and indel correction (by PILON, single round)"| F3B
-F3B -.->|"Chr3 assembly completeness assessment (by BUSCO, dataset viridiplantae_odb10 with target ≥97%)"| F4B
-F3B -.->|"Chr3 assembly quality assessment (by QUAST - statistics: N50, N90, L50, GC%, #contigs)"| F4A
+F2B & F1C -.->|"Chr3 assembly with SNP and indel correction (by PILON, single round)"| F3B
 F3B & KTAB -.->|"★ EXTRA QV score + completeness k-mer (by Merqury)"| F4C
 F3B -.->|"Chr3 DNA repeats detection: TEs and LTRs (by RepeatMasker)"| F5A
-F5A & F1F -.->|"RNA-seq mapping (by HiSAT2 + SAMtools)"| F5B
+F5A -.->|"Chr3 assembly completeness assessment (by BUSCO, dataset viridiplantae_odb10 with target ≥97%)"| F4B
+F5A -.->|"Chr3 assembly quality assessment (by QUAST - statistics: N50, N90, L50, GC%, #contigs)"| F4A
+F5A -.->|"Mapping RNA to genes (by HTSeq, FeaturesCount)"| F6C
+F5A & F1F -.->|"RNA-seq mapping (by HiSAT2 + SAMtools), one for each read"| F5B
 F5A & F5B -.->|"Ab initio gene prediction (by BRAKER3)"| F5C
 F5C -.-> F5E & F5F
 F5E -.->|"Functional annotation: GO, KEGG, COG (by EggNOGmapper)"| F5D
-
-F1F -.->|"RNA de novo assembly (by Trinity)"| F6T
-F6T & F5F & F5A -.->|"Quantitative RNA mapping (by hiSAT2 + SAMtools)"| F6B
+F5F & F5A -.->|"Quantitative RNA mapping (by hiSAT2 + SAMtools)"| F6B
 F5F & F6B -.->|"Mapping RNA to genes (by FeaturesCount)"| F6C
 F6C -.->|"Expression differences detection (by DESeq2)"| F6D
-F6D & F5D -.->|"GO enrichment analysis (by rrvgo (R))"| F6E
+F6D & F5D -.->|"★ EXTRA GO enrichment analysis (by rrvgo (R))"| F6E
 F6E & F5D -.->|"★ EXTRA Biological interpretation (vs known N. japonicum genes)"| F6F
 
 
@@ -120,8 +116,8 @@ F6E & F5D -.->|"★ EXTRA Biological interpretation (vs known N. japonicum genes
 
     class ONT,ILL_R,ILL_R,HIC_R,HIC_R,KTAB,RNA_RAW raw
     class F1A,F1F,F1B,F1C,F1D,F1E qc
-    class F2B,F6T asm
-    class F3A,F3B pol
+    class F2B asm
+    class F3B pol
     class F4A,F4B,F4C eval
     class F5A,F5B,F5C,F5D,F5E,F5F ann
     class F6B,F6C,F6D,F6E,F6F de
@@ -130,3 +126,18 @@ F6E & F5D -.->|"★ EXTRA Biological interpretation (vs known N. japonicum genes
 
 ## Legenda
 **★ EXTRA** = extra analysis (if time permits)
+
+## Timeline (with checkpoints)
+| Day  | Hours| Analysis                  |
+|------|------|---------------------------|
+| 10/4 | 8    | Project plan              |
+| 16/4 | 24   | Genome Assembly           |
+| 21/4 | 12   | Genome Polishing          |
+| 24/4 | 12   | Genome Masking            |
+| 28/4 | 20   | Annotation                |
+| 5/5  | 25   | Annotation                |
+| 11/5 | 4    | RNA mapping               |
+| 13/5 | 4    | Read counting             |
+| 19/5 | 15   | DE analysis               |
+| 22/5 | 4    | Wiki                      |
+| 26/5 | 7    | Project presentations     |
