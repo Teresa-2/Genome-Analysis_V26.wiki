@@ -134,7 +134,7 @@ F6E & F5D -.->|"★ EXTRA Biological interpretation (vs known N. japonicum genes
 | 16/4 | 24   | Genome Assembly           |
 | 21/4 | 12   | Genome Polishing          |
 | 24/4 | 12   | Genome Masking            |
-| 28/4 | 20   | Annotation                |
+| 28/4 | 30   | Annotation                |
 | 5/5  | 25   | Annotation                |
 | 11/5 | 4    | RNA mapping               |
 | 13/5 | 4    | Read counting             |
