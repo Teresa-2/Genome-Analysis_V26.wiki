@@ -74,7 +74,7 @@ flowchart TD
         F6C["Gene count matrix (counts_matrix.txt)"]
         F6D["Differentially expressed genes (DEGs_ctrl_vs_heat12h.tsv)"]
         F6E["GO enrichment treemaps and analysis (GO_enrichment_ctrl_vs_heat_UP.tsv + GO_enrichment_ctrl_vs_heat_DOWN.tsv + GO_treemap_UP.png + GO_treemap_DOWN.png + GO_similarity_matrix.tsv)"]
-        F6F["★ EXTRA - Gene enrichment analysis interpretation for N. japonicum (Comparison with HSP, LEA, PPR genes + biological context)"]
+        F6F["Gene enrichment analysis interpretation for N. japonicum (Comparison with HSP, LEA, PPR genes + biological context)"]
     end
     
 
