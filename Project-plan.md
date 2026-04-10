@@ -130,8 +130,8 @@ F6E & F5D -.->|"★ EXTRA Biological interpretation (vs known N. japonicum genes
 ## Timeline (with checkpoints)
 | Day  | Hours| Analysis                  |
 |------|------|---------------------------|
-| 10/4 | 8    | Project plan              |
-| 16/4 | 24   | Genome Assembly           |
+| 10/4 | 30   | Project plan              |
+| 16/4 | 90   | Genome Assembly           |
 | 21/4 | 12   | Genome Polishing          |
 | 24/4 | 12   | Genome Masking            |
 | 28/4 | 30   | Annotation                |
