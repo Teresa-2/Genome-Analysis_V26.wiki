@@ -11,7 +11,39 @@ The N. japonicum genome (chr3) will be assembled using:
 * Illumina RNA-Seq from two conditions: 20°C (control) vs. 42°C (heat stress) for differential gene expression analysis (from 3 different samples)
 * Meryl k-mer table for additional accuracy assessments (extra analysis)
 
-## Pipeline - to be modified
+## Data Management (may be changed over time)
+The data is stored on a private directory (_/proj/uppmax2026-1-61/nobackup/tede0387/_), on a shared filesystem accessible from all cluster nodes and persistent across different sessions. The raw input data (e.g. DNA Illumina reads, RNA-Seq Illumina reads, Nanopore reads) are located in the _/reads_ dedicated directory, where they are divided into two sub-directories (i.e. _genomic-data/_ and _transcriptomic-data/_), depending on their origin. 
+The project follows a directory structure where each folder has an ordinal and unique starting number that indicates the analysis-specific step.
+Moreover, each directory contains the submission script (_*.sh_) used to run the corresponding task, the respective log files (i.e. _*.err_, _*.out_) and finally the output generated at the end of the job. 
+
+In this project, the hypothesized structure is:
+
+```
+Genome-Analysis-project/
+├── reads/                        # original raw data (read-only)
+│   ├── genomic-data/             # Nanopore + Illumina DNA reads
+│   └── transcriptomic-data/      # RNA-seq reads (3 ctrl + 3 heat)
+├── 1_Pre-processing-QC/          # FastQC reports (pre-trimming)
+│   ├──  DNA_pre-processing_QC/   # Illumina DNA reads (R1+R2) FastQC reports
+│   └──  RNA_pre-processing_QC/   # Illumina RNA-Seq reads (R1+R2, for all 6 samples) FastQC reports
+├── 2_Trimming/                   # Trimmomatic output (DNA + RNA)
+│   ├──  DNA_trimmed-reads/       # paired + unpaired trimmed Illumina DNA reads
+│   └──  RNA_trimmed-reads/       # paired + unpaired trimmed Illumina RNA-Seq reads (for all 6 samples)
+├── 3_Post-processing-QC/         # FastQC reports (post-trimming)
+│   ├──  DNA_post-processing_QC/  # FastQC reports for trimmed Illumina DNA reads (R1 + R2)
+│   └──  RNA_post-processing_QC/  # FastQC reports for trimmed Illumina RNA-Seq reads (R1 + R2, for all 6 samples)
+├── 4_Assembly/                   # Flye de novo assembly output
+├── 5_Polishing/                  # Pilon-polished assembly
+├── 6_Masking/                    # RepeatMasker/RepeatModeler output
+├── 7_Annotation/                 # BRAKER3 structural annotation
+│   ├── rna_alignments/           # HISAT2 BAM files
+│   ├── braker_output/            # predicted genes and proteins
+│   └── functional/               # eggNOGmapper GO/KEGG results
+├── 8_Assembly-evaluation/        # QUAST, BUSCO, Merqury reports
+└── 9_DE-analysis/                # featureCounts counts + DESeq2 + rrvgo
+```
+
+## Pipeline
 ```mermaid
 %%{init:{'flowchart': {'htmlLabels': true, 'nodeSpacing': 200, 'rankSpacing': 150, 'diagramMarginX': 100, 'diagramMarginY': 100, 'maxTextSize': 500}, 'fontSize': 12}}%%
 flowchart TD
@@ -127,17 +159,51 @@ F6E & F5D -.->|"★ EXTRA Biological interpretation (vs known N. japonicum genes
 ## Legenda
 **★ EXTRA** = extra analysis (if time permits)
 
+
+## Note on RNA-Seq strategy
+In this approach, cleaned RNA-Seq reads were mapped directly to the assembled genome using **HiSAT2**, followed by gene expression quantification with **FeatureCounts**. This method, unlike de novo transcriptome assembly performed by the software **Trinity**, allows for a more accurate assignment of reads to annotated gene models compared to de novo assembly, which is more prone to producing redundant or fragmented transcripts due to the lack of genomic context
+
+## Estimated running time for analyses (with critical steps)
+**Legenda** 🟢 Not critical · 🟡 Medium · 🔴 Critical
+
+| Step | Software | Estimated time | Cores | Critical |
+|------|----------|----------------|-------|----------|
+| Quality control (pre-trimming) | FastQC | ~10 min per dataset | 1 | 🟢 |
+| DNA short reads trimming | Trimmomatic | ~1h per file | 1 | 🟢 |
+| RNA-seq short reads trimming (6 samples) | Trimmomatic | ~1h per file (~6h total) | 1 | 🟡 |
+| Quality control (post-trimming) | FastQC | ~10 min per dataset | 1 | 🟢 |
+| De novo genome assembly | Flye | ~48h | 1 | 🔴 |
+| Illumina polishing | Pilon | ~24h (incl. read mapping) | 2 | 🔴 |
+| Assembly quality assessment | QUAST | <15 min | 1 | 🟢 |
+| Assembly completeness | BUSCO | variable | 1 | 🟡 |
+| k-mer accuracy (extra) | Merqury | variable | 1 | 🟢 |
+| Repeat masking | RepeatMasker / RepeatModeler | ~8h | 2 | 🟡 |
+| RNA-seq mapping to genome | HISAT2 + SAMtools | ~20 min | 16 | 🟢 |
+| Ab initio gene prediction | BRAKER3 | ~32h (~24h RNA mapping + ~8h prediction) | 1 | 🔴 |
+| Functional annotation | eggNOGmapper | ~18h | 1 | 🟡 |
+| Read counting | featureCounts | ~12h (6 samples) | 1 | 🟡 |
+| Differential expression | DESeq2 (R) | few minutes | — | 🟢 |
+| GO enrichment analysis (extra) | rrvgo (R) | few minutes | — | 🟢 |
+
+
+The most critical steps are represented by **Flye** (~48h), **Pilon** (~24h) and **BRAKER3** (~32h), which must run sequentially: a possible failure in such steps could potentially affect all the downstream analyses
+
+
 ## Timeline (with checkpoints)
-| Day  | Hours| Analysis                  |
-|------|------|---------------------------|
-| 10/4 | 30   | Project plan              |
-| 16/4 | 90   | Genome Assembly           |
-| 21/4 | 12   | Genome Polishing          |
-| 24/4 | 12   | Genome Masking            |
-| 28/4 | 30   | Annotation                |
-| 5/5  | 25   | Annotation                |
-| 11/5 | 4    | RNA mapping               |
-| 13/5 | 4    | Read counting             |
-| 19/5 | 15   | DE analysis               |
-| 22/5 | 4    | Wiki                      |
-| 26/5 | 7    | Project presentations     |
+| Day  | Hours| Analysis                  | Reservation code    |
+|------|------|---------------------------|---------------------|
+| 27/3 | 2    | Compulsory Seminar        | -                   |
+| 8/4  | 4    | Compulsory GitHub         | -                   |
+| 10/4 | 4    | Project plan              | uppmax2026-1-61_1   |
+| 15/4 | 4    | Genome Assembly           | uppmax2026-1-61_2   |
+| 16/4 | 4    | Compulsory Genome Assembly| uppmax2026-1-61_3   |
+| 21/4 | 4    | Genome Polishing          | uppmax2026-1-61_4   |
+| 24/4 | 4    | Genome Masking            | uppmax2026-1-61_5   |
+| 28/4 | 4    | Compulsory Annotation     | uppmax2026-1-61_6   |
+| 5/5  | 4    | Annotation                | uppmax2026-1-61_7   |
+| 8/5  | 4    | -                         | uppmax2026-1-61_8   |
+| 11/5 | 4    | Compulsory RNA mapping    | uppmax2026-1-61_9   |
+| 13/5 | 4    | Read counting             | uppmax2026-1-61_10  |
+| 19/5 | 4    | Compulsory DE analysis    | uppmax2026-1-61_11  |
+| 22/5 | 4    | Wiki                      | uppmax2026-1-61_12  |
+| 26/5 | 7    | Project presentations     |  -                  |
