@@ -1,6 +1,3 @@
-## Reference: Paper II (Zhou, 2023)
-https://doi.org/10.3389/fpls.2023.1271357
-
 ## Introduction
 Niphotrichum japonicum is a moss belonging to the Grimmiaceae family, known for its characteristic ability to survive extreme heat and drought. This project aims to explore the genetic mechanisms behind N. japonicum's thermal resilience, providing resources for further investigations into heat responses to global warming in land plants. Specifically, the study endeavors to assemble and annotate the genome of chromosome 3 of N. japonicum and then analyze differential gene expression in response to thermal stress
 
