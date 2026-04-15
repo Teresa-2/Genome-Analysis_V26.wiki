@@ -177,7 +177,7 @@ In this approach, cleaned RNA-Seq reads were mapped directly to the assembled ge
 | Assembly quality assessment | QUAST | <15 min | 1 | 🟢 |
 | Assembly completeness | BUSCO | variable | 1 | 🟡 |
 | k-mer accuracy (extra) | Merqury | variable | 1 | 🟢 |
-| Repeat masking | RepeatMasker / RepeatModeler | ~8h | 2 | 🟡 |
+| Repeat masking | RepeatMasker    | ~8h | 2 | 🟡 |
 | RNA-seq mapping to genome | HISAT2 + SAMtools | ~20 min | 16 | 🟢 |
 | Ab initio gene prediction | BRAKER3 | ~32h (~24h RNA mapping + ~8h prediction) | 1 | 🔴 |
 | Functional annotation | eggNOGmapper | ~18h | 1 | 🟡 |
