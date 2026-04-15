@@ -161,7 +161,7 @@ F6E & F5D -.->|"★ EXTRA Biological interpretation (vs known N. japonicum genes
 
 
 ## Note on RNA-Seq strategy
-In this approach, cleaned RNA-Seq reads were mapped directly to the assembled genome using **HiSAT2**, followed by gene expression quantification with **FeatureCounts**. This method, unlike de novo transcriptome assembly performed by the software **Trinity**, allows for a more accurate assignment of reads to annotated gene models compared to de novo assembly, which is more prone to producing redundant or fragmented transcripts due to the lack of genomic context
+In this approach, cleaned RNA-Seq reads were mapped directly to the assembled genome using **HiSAT2** (and **SAMTools**), followed by gene prediction refinement via **BRAKER3** and expression quantification via **FeatureCounts**. This method, unlike de novo transcriptome assembly performed by the software **Trinity**, allows for a more accurate gene model annotation and avoids producing redundant or fragmented transcripts due to the lack of a genomic context
 
 ## Estimated running time for analyses (with critical steps)
 **Legenda** 🟢 Not critical · 🟡 Medium · 🔴 Critical
