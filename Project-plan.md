@@ -31,13 +31,16 @@ Genome-Analysis-project/
 │   └──  RNA_post-processing_QC/  # FastQC reports for trimmed Illumina RNA-Seq reads (R1 + R2, for all 6 samples)
 ├── 4_Assembly/                   # Flye de novo assembly output
 ├── 5_Polishing/                  # Pilon-polished assembly
-├── 6_Masking/                    # RepeatMasker/RepeatModeler output
+├── 6_Masking/                    # RepeatMasker output
 ├── 7_Annotation/                 # BRAKER3 structural annotation
 │   ├── rna_alignments/           # HISAT2 BAM files
 │   ├── braker_output/            # predicted genes and proteins
 │   └── functional/               # eggNOGmapper GO/KEGG results
 ├── 8_Assembly-evaluation/        # QUAST, BUSCO, Merqury reports
 └── 9_DE-analysis/                # featureCounts counts + DESeq2 + rrvgo
+│   ├── featureCounts/            # featureCounts counts
+│   ├── DESeq2/                   # DESeq2
+│   └── rrvgo/                    # rrvgo
 ```
 
 ## Pipeline
