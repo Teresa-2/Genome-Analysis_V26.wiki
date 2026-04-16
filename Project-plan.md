@@ -11,12 +11,13 @@ The N. japonicum genome (chr3) will be assembled using:
 ## Data Management
 The data is stored on a private directory (_/proj/uppmax2026-1-61/nobackup/tede0387/_), on a shared filesystem accessible from all cluster nodes and persistent across different sessions. The raw input data (e.g. DNA Illumina reads, RNA-Seq Illumina reads, Nanopore reads) are located in the _/reads_ dedicated directory, where they are divided into two sub-directories (i.e. _genomic-data/_ and _transcriptomic-data/_), depending on their origin. 
 The project follows a directory structure where each folder has an ordinal and unique starting number that indicates the analysis-specific step.
-Moreover, each directory contains the submission script (_*.sh_) used to run the corresponding task, the respective log files (i.e. _*.err_, _*.out_) and finally the output generated at the end of the job. 
+Moreover, each directory contains a README for additional information, the submission script (_*.sh_) used to run the corresponding task, the respective log files (i.e. _*.err_, _*.out_) and finally the output generated at the end of the job. 
 
 In this project, the hypothesized structure is:
 
 ```
 Genome-Analysis-project/
+├── README                        # project presentation and discussion 
 ├── reads/                        # original raw data (read-only)
 │   ├── genomic-data/             # Nanopore + Illumina DNA reads
 │   └── transcriptomic-data/      # RNA-seq reads (3 ctrl + 3 heat)
