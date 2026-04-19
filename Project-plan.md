@@ -173,8 +173,8 @@ In this approach, cleaned RNA-Seq reads were mapped directly to the assembled ge
 | DNA short reads trimming | Trimmomatic | ~1h per file | 1 | 🟢 |
 | RNA-seq short reads trimming (6 samples) | Trimmomatic | ~1h per file (~6h total) | 1 | 🟡 |
 | Quality control (post-trimming) | FastQC | ~10 min per dataset | 1 | 🟢 |
-| De novo genome assembly | Flye | ~48h | 1 | 🔴 |
-| Illumina polishing | Pilon | ~24h (incl. read mapping) | 2 | 🔴 |
+| De novo chromosome assembly | Flye | ~48h | 1 | 🔴 |
+| Assembly polishing | Pilon | ~24h (incl. read mapping) | 2 | 🔴 |
 | Assembly quality assessment | QUAST | <15 min | 1 | 🟢 |
 | Assembly completeness | BUSCO | variable | 1 | 🟡 |
 | k-mer accuracy (extra) | Merqury | variable | 1 | 🟢 |
