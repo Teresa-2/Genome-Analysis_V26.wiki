@@ -18,15 +18,12 @@ In this project, the hypothesized structure is:
 ```
 Genome-Analysis-project/
 ├── README                        # project presentation and discussion 
-├── reads/                        # original raw data (read-only)
-│   ├── genomic-data/             # Nanopore + Illumina DNA reads
-│   └── transcriptomic-data/      # RNA-seq reads (3 ctrl + 3 heat)
 ├── 1_Pre-processing-QC/          # FastQC reports (pre-trimming)
-│   ├──  DNA_pre-processing_QC/   # Illumina DNA reads (R1+R2) FastQC reports
-│   └──  RNA_pre-processing_QC/   # Illumina RNA-Seq reads (R1+R2, for all 6 samples) FastQC reports
-├── 2_Trimming/                   # Trimmomatic output (DNA + RNA)
-│   ├──  DNA_trimmed-reads/       # paired + unpaired trimmed Illumina DNA reads
-│   └──  RNA_trimmed-reads/       # paired + unpaired trimmed Illumina RNA-Seq reads (for all 6 samples)
+│   ├──  DNA_pre-processing_QC/   # Illumina DNA reads (R1+R2) FastQC reports + script
+│   └──  RNA_pre-processing_QC/   # Illumina RNA-Seq reads (R1+R2, for all 6 samples) FastQC reports + script
+├── 2_Trimming/                   # Trimmomatic scripts (DNA + RNA)
+│   ├──  scripts/                 # DNA and RNA reads scripts
+│   └──  logs/                    # DNA + RNA execution logs
 ├── 3_Post-processing-QC/         # FastQC reports (post-trimming)
 │   ├──  DNA_post-processing_QC/  # FastQC reports for trimmed Illumina DNA reads (R1 + R2)
 │   └──  RNA_post-processing_QC/  # FastQC reports for trimmed Illumina RNA-Seq reads (R1 + R2, for all 6 samples)
