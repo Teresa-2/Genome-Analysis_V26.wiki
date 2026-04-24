@@ -11,7 +11,7 @@ The N. japonicum genome (chr3) will be assembled using:
 ## Data Management
 The data is stored on a private directory (_/proj/uppmax2026-1-61/nobackup/tede0387/_), on a shared filesystem accessible from all cluster nodes and persistent across different sessions. The raw input data (e.g. DNA Illumina reads, RNA-Seq Illumina reads, Nanopore reads) are located in the _/reads_ dedicated directory, where they are divided into two sub-directories (i.e. _genomic-data/_ and _transcriptomic-data/_), depending on their origin. 
 The project follows a directory structure where each folder has an ordinal and unique starting number that indicates the analysis-specific step.
-Moreover, each directory contains a README for additional information, the submission script (_*.sh_) used to run the corresponding task, the respective log files (i.e. _*.err_, _*.out_) and finally the output generated at the end of the job. 
+Moreover, each directory contains a README for additional information, the submission script (_*.sh_) used to run the corresponding task, the respective log files (i.e. _*.err_, _*.out_) and finally the significant output generated at the end of the job. 
 
 In this project, the hypothesized structure is:
 
@@ -19,11 +19,11 @@ In this project, the hypothesized structure is:
 Genome-Analysis-project/
 ├── README                        # project presentation and discussion 
 ├── 1_Pre-processing-QC/          # FastQC reports (pre-trimming)
-│   ├──  DNA_pre-processing_QC/   # Illumina DNA reads (R1+R2) FastQC reports + script
-│   └──  RNA_pre-processing_QC/   # Illumina RNA-Seq reads (R1+R2, for all 6 samples) FastQC reports + script
-├── 2_Trimming/                   # Trimmomatic scripts (DNA + RNA)
-│   ├──  scripts/                 # DNA and RNA reads scripts
-│   └──  logs/                    # DNA + RNA execution logs
+│   ├──  DNA_pre-processing_QC/   # Illumina DNA reads (R1+R2) FastQC reports and script
+│   └──  RNA_pre-processing_QC/   # Illumina RNA-Seq reads (R1+R2, for all 6 samples) FastQC reports and script
+├── 2_Trimming/                   # Trimmomatic scripts and logs (DNA and RNA)
+│   ├──  scripts/                 # DNA and RNA Trimmomatic scripts
+│   └──  logs/                    # DNA and RNA execution logs
 ├── 3_Post-processing-QC/         # FastQC reports (post-trimming)
 │   ├──  DNA_post-processing_QC/  # FastQC reports for trimmed Illumina DNA reads (R1 + R2) + script
 │   └──  RNA_post-processing_QC/  # FastQC reports for trimmed Illumina RNA-Seq reads (R1 + R2, for all 6 samples) + script
