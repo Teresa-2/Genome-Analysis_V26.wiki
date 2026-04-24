@@ -27,7 +27,11 @@ Genome-Analysis-project/
 ├── 3_Post-processing-QC/         # FastQC reports (post-trimming)
 │   ├──  DNA_post-processing_QC/  # FastQC reports for trimmed Illumina DNA reads (R1 + R2) + script
 │   └──  RNA_post-processing_QC/  # FastQC reports for trimmed Illumina RNA-Seq reads (R1 + R2, for all 6 samples) + script
-├── 4_Assembly/                   # Flye de novo assembly output
+├── 4_Assembly/                   # De novo assembly (with evaluation)
+│   ├──  scripts/                 # De novo assembly + evaluation scripts
+│   └──  logs/                    # De novo assembly + evaluation execution logs
+│   └──  assembly/                # De novo assembly output (assembly.fasta)
+│   └──  assembly-evaluation/     # De novo assembly evaluation (report.txt)
 ├── 5_Polishing/                  # Pilon-polished assembly
 ├── 6_Masking/                    # RepeatMasker output
 ├── 7_Annotation/                 # BRAKER3 structural annotation
