@@ -31,7 +31,7 @@ Genome-Analysis-project/
 │   ├──  scripts/                 # De novo assembly + evaluation scripts
 │   └──  logs/                    # De novo assembly + evaluation execution logs
 │   └──  assembly/                # De novo assembly output (assembly.fasta)
-│   └──  assembly-evaluation/     # De novo assembly evaluation (report.txt)
+│   └──  quast-evaluation/        # De novo assembly evaluation (report.txt)
 ├── 5_Polishing/                  # Pilon-polished assembly
 ├── 6_Masking/                    # RepeatMasker output
 ├── 7_Annotation/                 # BRAKER3 structural annotation
