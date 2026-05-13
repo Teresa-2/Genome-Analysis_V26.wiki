@@ -9,11 +9,11 @@ The N. japonicum genome (chr3) will be assembled using:
 * Meryl k-mer table for additional accuracy assessments (extra analysis)
 
 ## Data Management
-The data is stored on a private directory (_/proj/uppmax2026-1-61/nobackup/tede0387/_), on a shared filesystem accessible from all cluster nodes and persistent across different sessions. The raw input data (e.g. DNA Illumina reads, RNA-Seq Illumina reads, Nanopore reads) are located in the _/reads_ dedicated directory, where they are divided into two sub-directories (i.e. _genomic-data/_ and _transcriptomic-data/_), depending on their origin. 
+The data is stored in the directory _/proj/uppmax2026-1-61/nobackup/tede0387/_, on a shared filesystem accessible from all cluster nodes and persistent across different sessions. The raw input data (e.g. DNA Illumina reads, RNA-Seq Illumina reads, Nanopore reads) are located in the _/proj/uppmax2026-1-61/Genome_Analysis/2_Zhou_2023/reads/_ dedicated directory, where they are divided into two sub-directories (i.e. _genomic-data/_ and _transcriptomic-data/_), depending on their origin. 
 The project follows a directory structure where each folder has an ordinal and unique starting number that indicates the analysis-specific step.
 Moreover, each directory contains a README for additional information, the submission script (_*.sh_) used to run the corresponding task, the respective log files (i.e. _*.err_, _*.out_) and finally the significant output generated at the end of the job. 
 
-In this project, the hypothesized structure is:
+In this project, the file organization structure is:
 
 ```
 Genome-Analysis-project/
