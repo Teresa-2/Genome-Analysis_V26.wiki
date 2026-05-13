@@ -19,8 +19,8 @@ In this project, the hypothesized structure is:
 Genome-Analysis-project/
 ├── README                        # project presentation and discussion 
 ├── 1_Pre-processing-QC/          # FastQC reports (pre-trimming)
-│   ├──  DNA_pre-processing_QC/   # Illumina DNA reads (R1+R2) FastQC reports and script
-│   └──  RNA_pre-processing_QC/   # Illumina RNA-Seq reads (R1+R2, for all 6 samples) FastQC reports and script
+│   ├──  DNA_pre-processing_QC/   # Illumina DNA reads (R1+R2) FastQC reports, script and execution logs
+│   └──  RNA_pre-processing_QC/   # Illumina RNA-Seq reads (R1+R2, for all 6 samples) FastQC reports, script and execution logs
 ├── 2_Trimming/                   # Trimmomatic scripts and logs (DNA and RNA)
 │   ├──  scripts/                 # DNA and RNA Trimmomatic scripts
 │   └──  logs/                    # DNA and RNA execution logs
