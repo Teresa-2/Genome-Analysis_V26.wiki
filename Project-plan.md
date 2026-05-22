@@ -38,9 +38,9 @@ Genome-Analysis-project/
 │   └──  assembly_graph.gfa       # Flye assembly graph
 │   └──  assembly-evaluation/     # Quast evaluation (including: script, log and reports/)
 │
-├── 05_Polishing/                  # Pilon-polished assembly
-│   ├──  local_pilon.sh                 # Local Pilon script
-│   ├──  slurm_pilon.sh                 # SLURM Pilon script
+├── 05_Polishing/                          # Pilon-polished assembly
+│   ├──  local_pilon.sh                    # Local Pilon script
+│   ├──  slurm_pilon.sh                    # SLURM Pilon script
 │   └──  polished_assembly.fasta           # Pilon output
 │   └──  polished-assembly-evaluation/     # Busco and Quast evaluation (including: script, log and reports in a dedicated folder)
 │   │   ├── busco/                         # BUSCO script, log and summary report
@@ -69,7 +69,7 @@ Genome-Analysis-project/
 │   ├── eggnog/                           # EggNOG outputs (annotations, hits, pfam, seed_orthologs)
 │   └── logs/                             # EggNOG execution logs
 │
-├── 10_Gene-Quantification/               # Read counting with featureCounts
+├── 10_Gene-Quantification/                # Read counting with featureCounts
 │   ├── featureCounts.sh                   # featureCounts script
 │   ├── featureCounts/                     # counts.txt and counts.txt.summary
 │   └── featureCounts_5242381.err          # Execution log
@@ -93,7 +93,7 @@ Genome-Analysis-project/
 │   │   └── k21/                          # Completeness stats, QV score and spectra plots
 │   ├── logs/                             # k17 and k21 execution logs
 │
-└── 14_Data-Visualization/                # Additional R visualization scripts for the presentation
+└── 14_Data-Visualization/                 # Additional R visualization scripts for the presentation
     ├── annotation-summary.R               # Annotation summary plot
     ├── deseq2_dispersion-plot.R           # DESeq2 dispersion plot
     ├── fastqc_aggregate.R                 # Aggregated FastQC visualization
