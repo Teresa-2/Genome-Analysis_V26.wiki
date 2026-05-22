@@ -77,5 +77,5 @@ PCA confirmed that the main axis of variation separates Heat from Control, indic
 - Only chromosome 3 was analysed, so genome-wide BUSCO and annotation completeness cannot be assessed by this project
 - A large fraction of genes remains functionally uncharacterized, reflecting the non-model status of the species
 
-## Reference: Paper II (Zhou, 2023)
+# Reference: Paper II (Zhou, 2023)
 https://doi.org/10.3389/fpls.2023.1271357
