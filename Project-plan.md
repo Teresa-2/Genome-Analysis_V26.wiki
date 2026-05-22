@@ -27,7 +27,7 @@ Genome-Analysis-project/
 │   ├──  scripts/                 # DNA and RNA Trimmomatic scripts
 │   └──  logs/                    # DNA and RNA execution logs
 │
-├── 03_Post-processing-QC/         # FastQC reports (post-trimming)
+├── 03_Post-processing-QC/        # FastQC reports (post-trimming)
 │   ├──  DNA_post-processing_QC/  # FastQC reports for trimmed Illumina DNA reads (R1 + R2) + script
 │   └──  RNA_post-processing_QC/  # FastQC reports for trimmed Illumina RNA-Seq reads (R1 + R2, for all 6 samples) + script
 │
