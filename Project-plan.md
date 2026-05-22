@@ -17,32 +17,88 @@ In this project, the file organization structure is:
 
 ```
 Genome-Analysis-project/
-├── README                        # project presentation and discussion 
-├── 1_Pre-processing-QC/          # FastQC reports (pre-trimming)
+├── README                        # Project presentation, pipeline overview and discussion 
+│
+├── 01_Pre-processing-QC/         # FastQC reports (pre-trimming)
 │   ├──  DNA_pre-processing_QC/   # Illumina DNA reads (R1+R2) FastQC reports, script and execution logs
 │   └──  RNA_pre-processing_QC/   # Illumina RNA-Seq reads (R1+R2, for all 6 samples) FastQC reports, script and execution logs
-├── 2_Trimming/                   # Trimmomatic scripts and logs (DNA and RNA)
+│
+├── 02_Trimming/                  # Trimmomatic scripts and logs (DNA and RNA)
 │   ├──  scripts/                 # DNA and RNA Trimmomatic scripts
 │   └──  logs/                    # DNA and RNA execution logs
-├── 3_Post-processing-QC/         # FastQC reports (post-trimming)
+│
+├── 03_Post-processing-QC/         # FastQC reports (post-trimming)
 │   ├──  DNA_post-processing_QC/  # FastQC reports for trimmed Illumina DNA reads (R1 + R2) + script
 │   └──  RNA_post-processing_QC/  # FastQC reports for trimmed Illumina RNA-Seq reads (R1 + R2, for all 6 samples) + script
-├── 4_Assembly/                   # De novo assembly (with evaluation)
-│   ├──  ch3_assembly.sh          # De novo assembly script for Flye execution
-│   └──  logs/                    # De novo assembly Flye execution logs
-│   └──  assembly.fasta           # De novo assembly Flye output
-│   └──  assembly-evaluation/     # De novo assembly Quast evaluation (including: script, log and reports in a dedicated folder)
-├── 5_Polishing/                  # Pilon-polished assembly
-├── 6_Masking/                    # RepeatMasker output
-├── 7_Annotation/                 # BRAKER3 structural annotation
-│   ├── rna_alignments/           # HISAT2 BAM files
-│   ├── braker_output/            # predicted genes and proteins
-│   └── functional/               # eggNOGmapper GO/KEGG results
-├── 8_Assembly-evaluation/        # QUAST, BUSCO, Merqury reports
-└── 9_DE-analysis/                # featureCounts counts + DESeq2 + rrvgo
-│   ├── featureCounts/            # featureCounts counts
-│   ├── DESeq2/                   # DESeq2
-│   └── rrvgo/                    # rrvgo
+│
+├── 04_Assembly/                  # De novo assembly (with evaluation)
+│   ├──  ch3_assembly.sh          # Flye assembly script
+│   └──  logs/                    # Flye assembly logs
+│   └──  assembly.fasta           # Flye assembly outputs
+│   └──  assembly_graph.gfa       # Flye assembly graph
+│   └──  assembly-evaluation/     # Quast evaluation (including: script, log and reports/)
+│
+├── 05_Polishing/                  # Pilon-polished assembly
+│   ├──  local_pilon.sh                 # Local Pilon script
+│   ├──  slurm_pilon.sh                 # SLURM Pilon script
+│   └──  polished_assembly.fasta           # Pilon output
+│   └──  polished-assembly-evaluation/     # Busco and Quast evaluation (including: script, log and reports in a dedicated folder)
+│   │   ├── busco/                         # BUSCO script, log and summary report
+│   │   └── quast/                         # QUAST script, log and reports/
+│
+├── 06_Masking/                            # Repeat identification and masking
+│   ├──  1_repeatModeler/                  # RepeatModeler scripts, log and repeat families (.fa)
+│   └──  2_repeatMasker/                   # RepeatMasker scripts and output (.out, .tbl)
+│   └──  masked-assembly-evaluation/       # Busco evaluation (including: script and reports)
+│
+├── 07_RNA-Mapping/                        # HISAT2 RNA-Seq Mapping onto the assembly
+│   ├── hisat2.sh                          # HISAT2 local script
+│   ├── slurm-hisat2.sh                    # HISAT2 SLURM script
+│   ├── multiqc_report.html                # MultiQC alignment summary
+│   ├── logs/                              # Per-sample HISAT2 alignment logs (3 Control + 3 Heat)
+│
+├── 08_Structural-Annotation/              # Gene prediction with BRAKER3
+│   ├── braker/                            # BRAKER3 script, outputs (GTF, AA, coding seqs) and error logs
+│   ├── busco-evaluation/                  # BUSCO on BRAKER proteins and transcripts
+│   │   ├── busco_braker-proteins/         # Script and summary report
+│   │   └── busco_braker-transcripts/      # Script and summary report
+│   └── logs/                              # BRAKER and BUSCO execution logs
+│
+├── 09_Functional-Annotation/             # EggNOG-mapper functional annotation
+│   ├── eggnog.sh                         # EggNOG-mapper script
+│   ├── eggnog/                           # EggNOG outputs (annotations, hits, pfam, seed_orthologs)
+│   └── logs/                             # EggNOG execution logs
+│
+├── 10_Gene-Quantification/               # Read counting with featureCounts
+│   ├── featureCounts.sh                   # featureCounts script
+│   ├── featureCounts/                     # counts.txt and counts.txt.summary
+│   └── featureCounts_5242381.err          # Execution log
+│
+├── 11_Differential-Expression/           # DESeq2 differential expression analysis
+│   ├── scripts/                          # deseq2_analysis.R + deseq_analysis.sh
+│   ├── DEseq2/                           # Results: all genes + significant genes (.csv)
+│   ├── plots/                            # PCA, MA, volcano and heatmap (top 30) plots (.pdf)
+│   └── logs/                             # DESeq2 execution logs
+│
+├── 12_GO-Enrichment/                     # GO enrichment analysis with rrvgo
+│   ├── go_enrichment_analysis.R          # GO enrichment R script
+│   ├── results/                          # All and significant GO terms (.csv)
+│   ├── plots/                            # GO scatterplot and treemap (.pdf)
+│   ├── logs/                             # GO enrichment execution log
+│
+├── 13_Merqury/                           # Assembly quality evaluation with Merqury
+│   ├── scripts/                          # merqury_k17.sh and merqury_k21.sh
+│   ├── results/
+│   │   ├── k17/                          # Completeness stats, QV score and spectra plots
+│   │   └── k21/                          # Completeness stats, QV score and spectra plots
+│   ├── logs/                             # k17 and k21 execution logs
+│
+└── 14_Data-Visualization/                # Additional R visualization scripts for the presentation
+    ├── annotation-summary.R               # Annotation summary plot
+    ├── deseq2_dispersion-plot.R           # DESeq2 dispersion plot
+    ├── fastqc_aggregate.R                 # Aggregated FastQC visualization
+    ├── ideogram_gene-density.R            # Gene density ideogram
+    ├── repeat-masker.R                    # RepeatMasker visualization
 ```
 
 ## Pipeline
